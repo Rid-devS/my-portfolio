@@ -120,14 +120,26 @@ body{background:radial-gradient(circle at 90% 10%,#E6E2DD 0,transparent 40rem),#
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.06;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem}
-.portrait{border-radius:999px 999px 14px 14px;outline:1px solid #BDB6AE;outline-offset:12px}
+
+/* Futuristic portrait border */
+@property --angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.frame.portrait{border:4px solid transparent;border-radius:14px;
+  background:
+    linear-gradient(#E6E2DD,#E6E2DD) padding-box,
+    conic-gradient(from var(--angle),#2B2825 0 55%,#BDB6AE 70%,#FFF6E5 78%,#BDB6AE 86%,#2B2825 95%) border-box;
+  ;outline-offset:10px;
+  box-shadow:0 0 28px #BDB6AE}
+@media (prefers-reduced-motion:no-preference){
+  .frame.portrait{animation:beam 4s linear infinite}
+}
+@keyframes beam{to{--angle:360deg}}
+
 .banner{background:#2B2825;color:#F7F5F2;text-align:center}
 .banner h2{color:#F7F5F2}
 .banner .actions{justify-content:center}
 .banner .btn.fill{background:#F7F5F2;border-color:#F7F5F2;color:#2B2825}
 .banner .btn.fill:hover{background:#E6E2DD;border-color:#E6E2DD}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-
 /* ===== 12. TIMELINE ===== */
 .row{border-top:0;border-left:2px solid #BDB6AE;padding-left:1.75rem;position:relative}
 .row::before{content:"";position:absolute;left:-7px;top:1.6rem;width:12px;height:12px;border-radius:50%;background:#2B2825}
@@ -195,3 +207,85 @@ main > section:not(.alt):not(.banner){background:#F7F5F2}
 html,body{overscroll-behavior-y:none}
 header{position:fixed;top:0;left:0;width:100%}
 body{padding-top:4.75rem}
+
+/* ===== SINGLE CARD VIEWER ===== */
+.viewer{position:relative;max-width:46rem;margin-inline:auto;container-type:inline-size;overflow-x:clip}
+.viewer .card:hover{translate:none}
+.slides{display:grid}
+.slide-item{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;translate:3rem 0}
+.slide-item.active{visibility:visible;opacity:1;translate:0 0}
+.arrow{position:absolute;top:calc(31.25cqw - 22px);z-index:2;width:44px;height:44px;border-radius:50%;
+  border:2px solid #BDB6AE;background:#2B2825;color:#F7F5F2;font-size:1.2rem;cursor:pointer}
+.arrow.prev{left:.75rem}
+.arrow.next{right:.75rem}
+.count{text-align:center;margin-top:.75rem}
+@media (prefers-reduced-motion:no-preference){
+  .slide-item{transition:opacity .5s ease,translate .5s ease,visibility .5s}
+  .slide-item img{scale:1.08}
+  .slide-item.active img{scale:1}
+}
+
+/* ===== SPACE MONO TYPOGRAPHY ===== */
+:root{--head:'Space Mono',ui-monospace,monospace;--body:'Space Mono',ui-monospace,monospace}
+body{font-size:.95rem;line-height:1.7}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.3;overflow-wrap:break-word}
+h1{font-size:clamp(1.8rem,4.5vw,3rem)}
+.page h1{font-size:clamp(1.7rem,4vw,2.5rem)}
+h2{font-size:clamp(1.4rem,3vw,2rem)}
+h3{font-size:1.1rem}
+.brand{font-weight:700}
+@media (max-width:40rem){ header .brand{font-size:.9rem} }
+
+/* ===== MOVING CINEMATIC LIGHT ===== */
+/* ===== MINIMAL METALLIC ===== */
+:root{--base:#EEF0F2;--surface:#DDE1E5;--line:#A8AFB7;--sub:#474D55;--ink:#171A1E;
+  --accent:#171A1E;--on-accent:#F5F7F9}
+body{background:#EEF0F2;color:#474D55}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 30%,#FFFFFF 42%,#C3C9D066 52%,transparent 64%),
+    radial-gradient(ellipse 35% 35% at 75% 25%,#9AA6B366 0,transparent 100%),
+    radial-gradient(ellipse 30% 30% at 25% 75%,#B8C0C880 0,transparent 100%)}
+@media (prefers-reduced-motion:no-preference){
+  body::before{animation:sheen 14s ease-in-out infinite alternate}
+}
+@keyframes sheen{from{transform:translate(-12%,-5%)}to{transform:translate(12%,5%)}}
+
+main > section:not(.alt):not(.banner){background:transparent}
+main > section.alt{background:#DDE1E5B3}
+.card{background:#F7F8F9E6}
+
+/* graphite metal bar, banner and buttons */
+header,.js header nav{background:#1B1E22}
+header{border-bottom-color:#A8AFB7}
+@media (min-width:40.01rem){ .js header nav{background:transparent} }
+main > section.banner{background:linear-gradient(135deg,#1B1E22,#3A4048 50%,#1B1E22)}
+.btn{border-color:#474D55}
+.btn.fill,.btn.fill:hover{color:#F5F7F9;border-color:#474D55;
+  background:linear-gradient(135deg,#2A2E34,#5C646E 50%,#2A2E34)}
+.banner .btn.fill,.banner .btn.fill:hover{color:#171A1E;border-color:#F5F7F9;
+  background:linear-gradient(135deg,#C9CFD6,#FFFFFF 50%,#C9CFD6)}
+.frame.portrait{background:
+  linear-gradient(#DDE1E5,#DDE1E5) padding-box,
+  conic-gradient(from var(--angle,0deg),#3A4048 0 55%,#A8AFB7 70%,#FFFFFF 78%,#A8AFB7 86%,#3A4048 95%) border-box;
+  box-shadow:0 0 28px #A8AFB799}
+
+  /* ===== STRONGER CINEMATIC MOTION ===== */
+html::before,body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none}
+html::before{background:
+  radial-gradient(ellipse 22% 20% at 35% 35%,#7C8DA699 0,transparent 100%),
+  radial-gradient(ellipse 20% 24% at 65% 65%,#59636F80 0,transparent 100%)}
+body::before{background:
+  linear-gradient(115deg,transparent 38%,#FFFFFF 45%,#9DA8B599 50%,#FFFFFF 55%,transparent 62%)}
+@media (prefers-reduced-motion:no-preference){
+  html::before{animation:float-metal 24s ease-in-out infinite alternate}
+  body::before{animation:sweep-metal 22s ease-in-out infinite alternate}
+}
+@keyframes float-metal{
+  from{transform:translate(-14%,-8%) scale(1)}
+  to{transform:translate(14%,10%) scale(1.2)}
+}
+@keyframes sweep-metal{
+  from{transform:translateX(-22%)}
+  to{transform:translateX(22%)}
+}

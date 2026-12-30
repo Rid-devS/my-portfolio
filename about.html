@@ -36,8 +36,8 @@
 <section id="about">
   <div class="wrap">
     <h1>About me</h1>
-    <p class="lead">I’m a computer science student and IT worker with a background in school records and reporting, user support, skills training and phone-based customer service. You get careful work, plain explanations and someone who finishes what he’s assigned.</p>
-    <ul class="tags" aria-label="Tools and skills"><li>Excel</li><li>Word</li><li>PowerPoint</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Troubleshooting</li><li>AI prompting</li></ul>
+    <p class="lead">Computer Science professional with 18 months of experience in Management Information Systems (MIS), specializing in data management and technical support for administrative staff. Aspiring front-end developer with foundational knowledge of web development and responsive design, and experience using AI tools to improve productivity and learning. Additional background in voice-based customer support. You get careful work, plain explanations and someone who finishes what he’s assigned.</p>
+    <ul class="tags" aria-label="Tools and skills"><li>Data & Records Management</li><li>Excel</li><li>Word</li><li>PowerPoint</li><li>Front-End Web Development</li><li>Basic Troubleshooting</li><li>AI prompting</li><li>Video Editing</li><li>Ai Content Creation</li></ul>
   </div>
 </section>
 </main>
@@ -46,5 +46,30 @@
 
 <!-- ===== SCRIPTS ===== -->
 <script src="js/main.js"></script>
+
+<aside class="ad-clip" aria-label="Advertisement">
+  <button type="button" aria-label="Close advertisement" onclick="this.parentElement.remove()">&#10005;</button>
+  <video src="images/ad.mp4" autoplay muted loop playsinline controls></video>
+</aside>
+
+<style>
+  @property --angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+  .ad-clip{position:fixed;right:1rem;bottom:1rem;z-index:15;width:min(220px,36vh)}
+  .ad-clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;
+    border:4px solid transparent;border-radius:14px;
+    background:
+      linear-gradient(#DDE1E5,#DDE1E5) padding-box,
+      conic-gradient(from var(--angle),#3A4048 0 55%,#A8AFB7 70%,#FFFFFF 78%,#A8AFB7 86%,#3A4048 95%) border-box;
+    outline:1px dashed #66605A;outline-offset:6px;
+    box-shadow:0 0 28px #A8AFB799}
+  .ad-clip button{position:absolute;top:-12px;right:-8px;z-index:1;width:32px;height:32px;
+    border-radius:50%;border:1px solid #A8AFB7;background:#1B1E22;color:#fff;cursor:pointer}
+  @media (max-width:40rem){ .ad-clip{width:120px} }
+  @media (prefers-reduced-motion:no-preference){
+    .ad-clip video{animation:ad-beam 4s linear infinite}
+  }
+  @keyframes ad-beam{to{--angle:360deg}}
+</style>
+
 </body>
 </html>
