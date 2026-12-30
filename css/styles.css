@@ -1,0 +1,197 @@
+/* ===== 1. THEME (edit colors and fonts here) ===== */
+:root{
+  --base:#F7F5F2;     /* Background */
+  --surface:#E6E2DD;  /* Sections */
+  --line:#BDB6AE;     /* Decoration */
+  --sub:#66605A;      /* Subtext */
+  --ink:#2B2825;      /* Headings */
+  --accent:#2B2825;--on-accent:#F7F5F2;
+  --head:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif;color-scheme:light}
+
+/* ===== 2. BASE ===== */
+*{box-sizing:border-box;margin:0}
+body{background:var(--base);color:var(--ink);font:1rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.15}
+h1{font-size:clamp(2.2rem,6vw,4.2rem)}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:1.5rem}
+h3{font-size:1.3rem;margin-bottom:.4rem}
+a{color:var(--accent);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,70rem);margin-inline:auto}
+section{padding-block:clamp(3rem,8vw,5.5rem)}
+.alt{background:var(--surface)}
+.btn{display:inline-block;padding:.75rem 1.4rem;border:2px solid var(--accent);border-radius:99px;font-weight:600;text-decoration:none}
+.btn.fill{background:var(--accent);color:var(--on-accent)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--base);padding:.5rem}
+
+/* ===== 3. HEADER (dark menu bar) ===== */
+header{position:sticky;top:0;z-index:10;background:#2B2825;border-bottom:3px solid #BDB6AE}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-block:.9rem}
+.brand{font:600 1.15rem var(--head);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:1.5rem;list-style:none;padding:0}
+nav a{text-decoration:none}
+header .brand,header nav a,header #menu{color:#F7F5F2}
+header nav a{background-image:linear-gradient(#BDB6AE,#BDB6AE)}
+header :focus-visible{outline-color:#F7F5F2}
+#menu{display:none;background:none;border:1px solid #BDB6AE;border-radius:8px;padding:.4rem .8rem;font:inherit}
+@media (max-width:40rem){
+  .js #menu{display:block}
+  .js nav{display:none;width:100%}.js nav.open{display:block}
+  .js nav ul{flex-direction:column;gap:.75rem;padding-block:.5rem}
+}
+
+/* ===== 4. IMAGE FRAMES (fixed ratios, no distortion) ===== */
+.frame{position:relative;overflow:hidden;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.frame::before{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;font-size:.85rem}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.frame img[src=""]{display:none} /* placeholder shows until you add a path */
+.portrait{aspect-ratio:4/5;max-width:24rem;justify-self:center}
+.portrait img{object-position:top}
+.shot{aspect-ratio:16/10;border-radius:0;border-width:0 0 1px}
+
+/* ===== 5. LAYOUT ===== */
+.hero{display:grid;gap:3rem;align-items:center}
+.hero p{max-width:34rem;margin-top:1.25rem;font-size:1.1rem}
+@media (min-width:52rem){.hero{grid-template-columns:1.4fr 1fr}}
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.card{background:var(--base);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pad{padding:1.4rem}
+.row{display:grid;gap:.25rem 2rem;padding-block:1.25rem;border-top:1px solid var(--line)}
+@media (min-width:44rem){.row{grid-template-columns:14rem 1fr}}
+footer{padding-block:2rem;font-size:.9rem;border-top:1px solid var(--line)}
+
+/* ===== 6. ABOUT, PROCESS, FAQ, FORM ===== */
+.lead{max-width:42rem;font-size:1.15rem}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin-top:1.5rem}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem}
+.steps{list-style:none;padding:0}
+.gap{margin-top:3rem}
+details{border-top:1px solid var(--line);padding-block:1rem}
+summary{cursor:pointer;font-weight:600}
+.form{display:grid;gap:1rem;max-width:34rem;margin-top:1.5rem}
+.form[hidden]{display:none}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:.7rem;border:1px solid var(--sub);border-radius:8px;background:var(--base);color:var(--ink)}
+button.btn{font:600 1rem var(--body);cursor:pointer;justify-self:start}
+
+/* ===== 7. WARM STONE TEXT COLORS ===== */
+body{color:var(--sub)}
+h1,h2,h3,summary,label,strong,.brand,nav a,.tags li,#menu{color:var(--ink)}
+.btn:not(.fill):hover{background:var(--surface)}
+.btn.fill:hover{background:var(--sub);border-color:var(--sub)}
+
+/* ===== 8. PAGE LAYOUT ===== */
+body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+.page h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.5rem}
+nav a{padding-block:.25rem;background:linear-gradient(var(--ink),var(--ink)) left bottom/0 2px no-repeat}
+nav a:hover,nav a[aria-current="page"]{background-size:100% 2px}
+@media (max-width:40rem){.js nav a{display:inline-block}}
+
+/* ===== 9. TRANSITIONS (off for reduced motion) ===== */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}          /* soft cross-fade between pages */
+  header{view-transition-name:site-header}
+  main section{animation:rise .6s ease both}
+  main section + section{animation-delay:.12s}
+  .grid > *{animation:rise .6s ease backwards}
+  .grid > :nth-child(2){animation-delay:.1s}
+  .grid > :nth-child(3){animation-delay:.2s}
+  .grid > :nth-child(n+4){animation-delay:.3s}
+  nav a{transition:background-size .3s ease}
+  .btn,.card,.tags li,.frame img{transition:translate .25s ease,scale .4s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease}
+  .btn:hover,.tags li:hover{translate:0 -2px}
+  .card:hover{translate:0 -5px;box-shadow:0 14px 30px #2b28251f}
+  .frame:hover img{scale:1.04}
+  details[open] p{animation:rise .35s ease both}
+}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+
+/* ===== 10. MENU BAR ===== */
+header{background:#2B2825;border-bottom:3px solid #BDB6AE}
+header .brand,header nav a,header #menu{color:#F7F5F2}
+header nav a{background-image:linear-gradient(#BDB6AE,#BDB6AE)}
+header nav a[aria-current="page"]{font-weight:600}
+header :focus-visible{outline-color:#F7F5F2}
+
+/* ===== 11. AMBIANCE ===== */
+body{background:radial-gradient(circle at 90% 10%,#E6E2DD 0,transparent 40rem),#F7F5F2}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.06;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem}
+.portrait{border-radius:999px 999px 14px 14px;outline:1px solid #BDB6AE;outline-offset:12px}
+.banner{background:#2B2825;color:#F7F5F2;text-align:center}
+.banner h2{color:#F7F5F2}
+.banner .actions{justify-content:center}
+.banner .btn.fill{background:#F7F5F2;border-color:#F7F5F2;color:#2B2825}
+.banner .btn.fill:hover{background:#E6E2DD;border-color:#E6E2DD}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ===== 12. TIMELINE ===== */
+.row{border-top:0;border-left:2px solid #BDB6AE;padding-left:1.75rem;position:relative}
+.row::before{content:"";position:absolute;left:-7px;top:1.6rem;width:12px;height:12px;border-radius:50%;background:#2B2825}
+
+/* ===== BRAND BUTTON ===== */
+header .brand{
+  display:inline-block;
+  padding:.45rem 1.2rem;
+  border:2px solid #BDB6AE;
+  border-radius:99px;
+  transition:background-color .25s ease,color .25s ease;
+}
+header .brand:hover,
+header .brand:focus-visible{
+  background:#F7F5F2;
+  color:#2B2825;
+}
+
+/* ===== HAMBURGER ICON ===== */
+header #menu{display:none;position:relative;width:44px;height:44px;padding:0;background:none;
+  border:1px solid #BDB6AE;border-radius:8px;font-size:0;color:transparent;cursor:pointer}
+header #menu svg{display:none}
+header #menu::before{content:"";position:absolute;left:10px;top:20px;width:22px;height:2px;
+  background:#F7F5F2;box-shadow:0 -7px 0 #F7F5F2,0 7px 0 #F7F5F2}
+header #menu[aria-expanded="true"]::before{box-shadow:none;transform:rotate(45deg)}
+header #menu[aria-expanded="true"]::after{content:"";position:absolute;left:10px;top:20px;
+  width:22px;height:2px;background:#F7F5F2;transform:rotate(-45deg)}
+@media (max-width:40rem){ .js header #menu{display:block} }
+
+/* ===== SMOOTH DROPDOWN MENU ===== */
+header #menu::after{content:"";position:absolute;left:10px;top:20px;width:22px;height:2px;background:#F7F5F2}
+@media (max-width:40rem){
+  .js header nav{display:block;position:absolute;top:100%;left:0;width:100%;
+    padding:.5rem 1.25rem 1rem;background:#2B2825;border-bottom:3px solid #BDB6AE;
+    max-height:calc(100vh - 5rem);overflow-y:auto;
+    visibility:hidden;clip-path:inset(0 0 100% 0)}
+  .js header nav.open{visibility:visible;clip-path:inset(0 0 0 0)}
+}
+@media (prefers-reduced-motion:no-preference){
+  header #menu::before,header #menu::after{transition:transform .3s ease,box-shadow .3s ease}
+  .js header nav{transition:clip-path .35s ease,visibility .35s}
+}
+
+/* ===== OVERLAPPING SECTIONS ===== */
+main{overflow-x:clip}
+main > section + section{position:relative;margin-top:-2rem;
+  border-radius:2rem 2rem 0 0;box-shadow:0 -12px 30px #2b282522}
+main > section:not(.alt):not(.banner){background:#F7F5F2}
+
+/* ===== COLLIDING CARDS (on scroll) ===== */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    main > section .grid > :nth-child(n){
+      animation:from-left linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry 80%;
+    }
+    main > section .grid > :nth-child(even){animation-name:from-right}
+  }
+}
+@keyframes from-left{from{opacity:0;translate:-4rem 0;rotate:-3deg}}
+@keyframes from-right{from{opacity:0;translate:4rem 0;rotate:3deg}}
+
+/* ===== FIXED MENU BAR, NO BOUNCE ===== */
+html,body{overscroll-behavior-y:none}
+header{position:fixed;top:0;left:0;width:100%}
+body{padding-top:4.75rem}
