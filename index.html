@@ -10,6 +10,49 @@
 <meta property="og:title" content="John Iverson Pagco · Freelance IT, Data &amp; Web Support">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="css/styles.css">
+<style>
+  .viewer{position:relative;max-width:46rem;margin-inline:auto;container-type:inline-size;overflow-x:clip}
+  .viewer .card:hover{translate:none}
+  .viewer .slides{display:grid}
+  .viewer .slide-item{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;translate:3rem 0}
+  .viewer .slide-item.active{visibility:visible;opacity:1;translate:0 0}
+  .viewer .arrow{position:absolute;top:calc(31.25cqw - 22px);z-index:2;width:44px;height:44px;
+    border-radius:50%;border:2px solid #BDB6AE;background:#2B2825;color:#F7F5F2;
+    font-size:1.2rem;cursor:pointer}
+  .viewer .prev{left:.75rem}
+  .viewer .next{right:.75rem}
+  .viewer .count{text-align:center;margin-top:.75rem}
+  @media (prefers-reduced-motion:no-preference){
+    .viewer .slide-item{transition:opacity .5s ease,translate .5s ease,visibility .5s}
+  }
+
+  .viewer .frame img,
+.viewer .frame:hover img{object-fit:contain;object-position:center;scale:1}
+.viewer .frame:has(img:not([src=""]))::before{display:none}
+
+.viewer{max-width:60rem}
+
+/* ===== TECH PORTRAIT ===== */
+.frame.portrait::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(transparent,#F7F5F255 50%,transparent) 0 -30% / 100% 18% no-repeat,
+    repeating-linear-gradient(0deg,#F7F5F214 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(90deg,#F7F5F214 0 1px,transparent 1px 24px)}
+.frame.portrait::before{content:"</> welcome";display:block;inset:auto auto 1rem 50%;
+  translate:-50% 0;z-index:2;width:15ch;padding:.4rem 0;overflow:hidden;white-space:nowrap;
+  text-align:left;text-indent:1ch;font:600 .9rem ui-monospace,Consolas,monospace;
+  background:#2B2825;color:#F7F5F2;border:1px solid #BDB6AE;border-radius:8px}
+@media (prefers-reduced-motion:no-preference){
+  .frame.portrait::before{animation:type 6s steps(15) infinite}
+}
+@keyframes scan{to{background-position:0 130%,0 0,0 0}}
+@keyframes type{0%{width:0}35%,90%{width:15ch}100%{width:0}}
+
+.frame.portrait video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:top;opacity:0;transition:opacity .8s ease}
+.frame.portrait video.show{opacity:1}
+
+</style>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,8 +92,9 @@
       </div>
     </div>
     <div class="frame portrait" data-label="Your photo (4:5)">
-      <img src="images/portrait.jpg" alt="Portrait of John Iverson Pagco">
-    </div>
+  <img src="images/portrait.jpg" alt="Portrait of John Iverson Pagco">
+  <video id="intro-clip" muted playsinline preload="auto" src="images/portrait.mp4"></video>
+</div>
   </div>
 </section>
 
@@ -60,7 +104,7 @@
     <h2>Services at a glance</h2>
     <div class="grid">
       <article class="card pad"><p class="eyebrow">01</p><h3>Records and data</h3><p>Accurate encoding and organized files.</p></article>
-      <article class="card pad"><p class="eyebrow">02</p><h3>Reports</h3><p>Clear summaries from your raw records.</p></article>
+      <article class="card pad"><p class="eyebrow">02</p><h3>Ai Content Creation</h3><p>Creating engaging content with the help of artificial intelligence.</p></article>
       <article class="card pad"><p class="eyebrow">03</p><h3>Web pages</h3><p>Simple, responsive sites.</p></article>
     </div>
   </div>
@@ -69,14 +113,50 @@
 <section>
   <div class="wrap">
     <p class="eyebrow">Sample work</p>
-    <h2>Featured sample</h2>
-    <article class="card">
-      <div class="frame shot" data-label="Your best sample (16:10)">
-        <!-- INSERT FEATURED SAMPLE PATH HERE, e.g. src="images/featured.jpg" -->
-        <img src="" alt="Featured work sample">
+    <h2>Featured samples</h2>
+    <div class="viewer">
+      <div class="slides">
+
+        <article class="card slide-item active">
+          <div class="frame shot" data-label="Sample 1 (16:10)">
+            <img src="images/sample1.jpg.png" alt="Sample work 1">
+          </div>
+          <div class="pad"><h3>Sernan's Music Clinic Web App</h3><p>A role-based management system engineered to streamline communication, lesson scheduling, and daily operations between administrators, instructors, and students.</p></div>
+        </article>
+
+        <article class="card slide-item">
+          <div class="frame shot" data-label="Sample 2 (16:10)">
+            <img src="images/sample2.jpg.png" alt="Sernan's Music Clinic web app, second screen">
+          </div>
+          <div class="pad"><h3>Sernan's Music Clinic Web App</h3><p>A centralized admin dashboard designed to oversee clinic operations, monitor user activity, and coordinate schedules across the platform.</p></div>
+      </article>
+
+        <article class="card slide-item">
+          <div class="frame shot" data-label="Sample 3 (16:10)">
+            <img src="images/sample3.jpg.png" alt="Sernan's Music Clinic web app, third screen">
+          </div>
+          <div class="pad"><h3>Sernan's Music Clinic Web App</h3><p>An interactive workflow allowing users to submit, track, and manage lesson requests seamlessly between students and staff.</p></div>
+      </article>
+
+      <article class="card slide-item">
+          <div class="frame shot" data-label="Sample 4 (16:10)">
+            <img src="images/sample4.jpg.png" alt="Sernan's Music Clinic web app, fourth screen">
+          </div>
+          <div class="pad"><h3>Sernan's Music Clinic Web App</h3><p>A dedicated portal empowering teachers to manage their assigned students, track upcoming sessions, and streamline daily lesson coordination.</p></div>
+      </article>
+
+      <article class="card slide-item">
+          <div class="frame shot" data-label="Sample 5 (16:10)">
+            <img src="images/sample5.jpg.png" alt="Sernan's Music Clinic web app, fifth screen">
+          </div>
+          <div class="pad"><h3>Sernan's Music Clinic Web App</h3><p>A user-friendly interface enabling students to view their class schedules, connect with instructors, and manage their music clinic activities.</p></div>
+      </article>
+
       </div>
-      <div class="pad"><h3>Sample title</h3><p>Describe the task, what you did and the tools you used.</p></div>
-    </article>
+      <button type="button" class="arrow prev" aria-label="Previous sample">&#8592;</button>
+      <button type="button" class="arrow next" aria-label="Next sample">&#8594;</button>
+      <p class="count" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -92,6 +172,24 @@
 <footer><div class="wrap">© <span id="year">2026</span> John Iverson E. Pagco · Tarlac City, Philippines</div></footer>
 
 <!-- ===== SCRIPTS ===== -->
-<script src="js/main.js"></script>
+<script src="js/main.js?v=5"></script>
+
+<script>
+  const clip = document.getElementById('intro-clip');
+  if (clip) {
+    const playClip = () => {
+      clip.currentTime = 0;
+      clip.play()
+        .then(() => clip.classList.add('show'))
+        .catch(() => {}); // if blocked, the photo stays
+    };
+    clip.addEventListener('ended', () => {
+      clip.classList.remove('show');
+      setTimeout(playClip, 3000);
+    });
+    setTimeout(playClip, 3000);
+  }
+</script>
+
 </body>
 </html>
